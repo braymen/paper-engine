@@ -1,7 +1,7 @@
 import { ipcRenderer, contextBridge } from 'electron'
 import { DirectoryType } from './ipcs/open-folder'
 
-contextBridge.exposeInMainWorld('api', {
+contextBridge.exposeInMainWorld('electron', {
 	save: (data: object, key: string, backup: boolean) => {
 		return ipcRenderer.invoke('save', data, key, backup)
 	},
